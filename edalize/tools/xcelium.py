@@ -90,14 +90,8 @@ class Xcelium(Edatool):
         # Append option flags
         en_64bit_cmd = [] if self.tool_options.get("32bit") else ["-64bit"]
 
-        # Append timescale option
-        # FIXME: timescale_cmd is never added to a command, so the timescale
-        # option is ignored
-        timescale_cmd = (  # noqa: F841
-            ["-timescale", self.tool_options.get("timescale")]
-            if self.tool_options.get("timescale")
-            else []
-        )
+        timescale = self.tool_options.get("timescale")
+        timescale_cmd = ["-timescale", timescale] if timescale else []
 
         # Append TCL scripts
         self.tcl_cmd = []
@@ -195,6 +189,7 @@ class Xcelium(Edatool):
 
         self.xrun_f = (
             en_64bit_cmd
+            + timescale_cmd
             + macro_def_cmd
             + vlogparam_cmd
             + generic_cmd
