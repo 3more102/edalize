@@ -32,6 +32,7 @@ class Icarus(Edatool):
 
     def setup(self, edam):
         super().setup(edam)
+        toplevels = self.toplevel.split() if isinstance(self.toplevel, str) else self.toplevel
 
         scr_file = StringIO()
         incdirs: list[str] = []
@@ -48,7 +49,7 @@ class Icarus(Edatool):
 
             for key, value in self.vlogparam.items():
                 # We currently have no way to express for which toplevel these parameters should be applied, so apply for all of them and accept the warnings.
-                for toplevel in self.toplevel.split(" "):
+                for toplevel in toplevels:
                     scr_file.write(
                         "+parameter+{}.{}={}\n".format(
                             toplevel, key, self._param_value_str(value, '"')
@@ -91,7 +92,7 @@ class Icarus(Edatool):
         commands = EdaCommands()
         commands.add(
             ["iverilog"]
-            + [f"-s{t}" for t in self.toplevel.split(" ")]
+            + [f"-s{t}" for t in toplevels]
             + [
                 "-c",
                 f"{self.name}.scr",
