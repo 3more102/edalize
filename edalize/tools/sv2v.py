@@ -19,10 +19,12 @@ class Sv2v(Edatool):
 
         incdirs: list[str] = []
         sv_files = []
+        depfiles = []
         unused_files = []
 
         for f in self.files:
             if f.get("file_type").startswith("systemVerilogSource"):
+                depfiles.append(f["name"])
                 if not self._add_include_dir(f, incdirs):
                     sv_files.append(f["name"])
             else:
@@ -47,7 +49,7 @@ class Sv2v(Edatool):
             + ["-I" + d for d in incdirs]
             + sv_files,
             [output_file],
-            sv_files,
+            depfiles,
         )
 
         commands.set_default_target(output_file)
