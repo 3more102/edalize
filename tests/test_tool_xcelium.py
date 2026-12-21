@@ -7,7 +7,7 @@ def test_tool_xcelium(tool_fixture):
 
     tool_options = {
         "32bit": True,
-        "timescale": "2beardseconds/1fortnight",
+        "timescale": "1ns/1ps",
         "xrun_options": ["some", "xrun", "options"],
     }
 
@@ -67,3 +67,15 @@ def test_tool_xcelium_gui(tool_fixture, gui: bool | None) -> None:
         assert "-gui" in args
     else:
         assert "-gui" not in args
+
+
+@pytest.mark.parametrize("timescale", (None, "", "1ns/1ps", "10ps/1ps"))
+def test_tool_xcelium_timescale(tool_fixture, tmp_path, timescale):
+    options = {"timescale": timescale} if timescale is not None else {}
+    tf = tool_fixture("xcelium", tool_options=options, has_makefile=False)
+    tf.tool.configure()
+
+    args = (tmp_path / "xrun.f").read_text().splitlines()
+    assert args.count("-timescale") == int(bool(timescale))
+    if timescale:
+        assert args[args.index("-timescale") + 1] == timescale
