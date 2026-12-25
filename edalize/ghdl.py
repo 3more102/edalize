@@ -26,6 +26,11 @@ class Ghdl(Edatool):
                         "desc": "Options to use for the import (ghdl -i) and make (ghdl -m) phases",
                     },
                     {
+                        "name": "make_options",
+                        "type": "String",
+                        "desc": "Options only for the make (ghdl -m) phase",
+                    },
+                    {
                         "name": "run_options",
                         "type": "String",
                         "desc": "Options to use for the run (ghdl -r) phase",
@@ -157,6 +162,7 @@ class Ghdl(Edatool):
                 "vhdl_sources": vhdl_sources,
                 "standard": standard,
                 "analyze_options": analyze_options,
+                "make_options": " ".join(self.tool_options.get("make_options", [])),
                 "run_options": " ".join(run_options),
                 "make_libraries_directories": make_libraries_directories,
                 "ghdlimport": ghdlimport,

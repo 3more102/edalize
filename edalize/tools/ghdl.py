@@ -24,7 +24,12 @@ class Ghdl(Edatool):
         "sim_options": {"type": "str", "desc": "GHDL Simulation options", "list": True},
         "analyze_options": {
             "type": "str",
-            "desc": "GHDL Analysis options",
+            "desc": "Options for GHDL import and make phases",
+            "list": True,
+        },
+        "make_options": {
+            "type": "str",
+            "desc": "Options only for GHDL make (ghdl -m)",
             "list": True,
         },
         "run_options": {"type": "str", "desc": "GHDL Run options", "list": True},
@@ -162,6 +167,7 @@ class Ghdl(Edatool):
             ["ghdl", "-m"]
             + stdarg
             + [analyze_options]
+            + self.tool_options.get("make_options", [])
             + lib_include_dirs
             + [top_libraries, top_unit],
             ["analyze"],

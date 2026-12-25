@@ -117,3 +117,32 @@ def test_ghdl_04(make_edalize_test):
 
     tf.backend.run()
     tf.compare_files(["elab-run.cmd"])
+
+
+def test_ghdl_make_only_options(make_edalize_test):
+    coverage = ["-Wc,-fprofile-arcs", "-Wc,-ftest-coverage", "-Wl,-lgcov"]
+    tf = make_edalize_test(
+        "ghdl",
+        ref_dir="test01",
+        files=LOCAL_FILES,
+        tool_options={"analyze_options": ["--ieee=synopsys"], "make_options": coverage},
+    )
+    for source in LOCAL_FILES:
+        with open(os.path.join(tf.work_root, source["name"]), "a"):
+            pass
+    tf.backend.configure()
+    tf.backend.build()
+    tf.backend.run()
+    with open(os.path.join(tf.work_root, "analyze.cmd")) as f:
+        imports = f.read()
+    with open(os.path.join(tf.work_root, "elab-run.cmd")) as f:
+        commands = f.read().splitlines()
+    make_lines = [line for line in commands if line.startswith("-m ")]
+    run_lines = [line for line in commands if line.startswith("-r ")]
+    assert make_lines and run_lines
+    for option in coverage:
+        assert option not in imports
+        assert all(option in line for line in make_lines)
+        assert all(option not in line for line in run_lines)
+    assert "--ieee=synopsys" in imports
+    assert all("--ieee=synopsys" in line for line in make_lines)
