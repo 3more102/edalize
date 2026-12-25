@@ -74,12 +74,13 @@ class Yosys(Edatool):
         unused_files = []
 
         for f in self.files:
+            file_type = f.get("file_type", "")
             cmd = ""
-            if f["file_type"].startswith("verilogSource"):
+            if file_type.startswith("verilogSource"):
                 cmd = "read_verilog"
-            elif f["file_type"].startswith("systemVerilogSource"):
+            elif file_type.startswith("systemVerilogSource"):
                 cmd = "read_verilog -sv"
-            elif f["file_type"] == "tclSource":
+            elif file_type == "tclSource":
                 cmd = "source"
 
             if cmd:
