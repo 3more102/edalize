@@ -10,7 +10,7 @@ def test_icarus(make_edalize_test):
 
     tf.backend.configure()
 
-    tf.compare_files(["Makefile", name + ".scr", "timescale.v"])
+    tf.compare_files(["Makefile", name + ".scr"])
 
     tf.backend.build()
     tf.compare_files(["iverilog.cmd", "iverilog-vpi.cmd"])

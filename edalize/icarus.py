@@ -82,9 +82,8 @@ class Icarus(Edatool):
             f.write("+incdir+" + id + "\n")
         timescale = self.tool_options.get("timescale")
         if timescale:
-            with open(os.path.join(self.work_root, "timescale.v"), "w") as tsfile:
-                tsfile.write(f"`timescale {timescale}\n")
-            f.write("timescale.v\n")
+            # Use the compiler default, not a source directive cleared by resetall.
+            f.write(f"+timescale+{timescale}\n")
 
         supported_file_types = [
             "verilogSource",

@@ -2,7 +2,6 @@
 # Licensed under the 2-Clause BSD License, see LICENSE for details.
 # SPDX-License-Identifier: BSD-2-Clause
 
-import os
 from io import StringIO
 
 from edalize.tools.edatool import Edatool
@@ -60,9 +59,8 @@ class Icarus(Edatool):
 
             timescale = self.tool_options.get("timescale")
             if timescale:
-                with open(os.path.join(self.work_root, "timescale.v"), "w") as tsfile:
-                    tsfile.write(f"`timescale {timescale}\n")
-                scr_file.write("timescale.v\n")
+                # Use the compiler default, not a source directive cleared by resetall.
+                scr_file.write(f"+timescale+{timescale}\n")
 
             for f in self.files:
                 file_type = f.get("file_type", "")

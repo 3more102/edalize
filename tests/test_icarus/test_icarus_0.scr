@@ -5,7 +5,7 @@
 +parameter+top_module.vlogparam_int=42
 +parameter+top_module.vlogparam_str="hello"
 +incdir+.
-timescale.v
++timescale+1ns/1ns
 sv_file.sv
 vlog_file.v
 vlog_with_define.v
