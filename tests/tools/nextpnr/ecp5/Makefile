@@ -2,8 +2,8 @@
 
 all: design.config
 
-design.config: 
+design.config:  lpf_file.lpf
 	$(EDALIZE_LAUNCHER) nextpnr-ecp5 -l next.log --lpf lpf_file.lpf --json  --textcfg design.config
 
-build-gui: 
+build-gui:  lpf_file.lpf
 	$(EDALIZE_LAUNCHER) nextpnr-ecp5 -l next.log --lpf lpf_file.lpf --json  --textcfg design.config --gui

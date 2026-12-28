@@ -11,10 +11,10 @@ pre_build:
 test_icestorm_0.json: edalize_yosys_template.tcl | pre_build
 	$(EDALIZE_LAUNCHER) yosys -l yosys.log -p 'tcl edalize_yosys_template.tcl'
 
-test_icestorm_0.asc: test_icestorm_0.json
+test_icestorm_0.asc: test_icestorm_0.json pcf_file.pcf
 	$(EDALIZE_LAUNCHER) nextpnr-ice40 -l next.log --pcf pcf_file.pcf --json test_icestorm_0.json --asc test_icestorm_0.asc
 
-build-gui: test_icestorm_0.json
+build-gui: test_icestorm_0.json pcf_file.pcf
 	$(EDALIZE_LAUNCHER) nextpnr-ice40 -l next.log --pcf pcf_file.pcf --json test_icestorm_0.json --asc test_icestorm_0.asc --gui
 
 test_icestorm_0.bin: test_icestorm_0.asc

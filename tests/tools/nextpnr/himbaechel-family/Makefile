@@ -2,8 +2,8 @@
 
 all: design.routed.json
 
-design.routed.json: 
+design.routed.json:  sdc_file
 	$(EDALIZE_LAUNCHER) nextpnr-himbaechel -l next.log --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --sdc=sdc_file --json  --write design.routed.json
 
-build-gui: 
+build-gui:  sdc_file
 	$(EDALIZE_LAUNCHER) nextpnr-himbaechel -l next.log --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --sdc=sdc_file --json  --write design.routed.json --gui

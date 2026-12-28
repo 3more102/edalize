@@ -11,10 +11,10 @@ pre_build:
 design.json: edalize_yosys_template.tcl sv_file.sv tcl_file.tcl vlog_file.v vlog_with_define.v vlog05_file.v vlog_incfile another_sv_file.sv | pre_build
 	$(EDALIZE_LAUNCHER) yosys -l yosys.log -p 'tcl edalize_yosys_template.tcl'
 
-design.asc: design.json
+design.asc: design.json pcf_file.pcf
 	$(EDALIZE_LAUNCHER) nextpnr-ice40 -l next.log --pcf pcf_file.pcf --json design.json --asc design.asc
 
-build-gui: design.json
+build-gui: design.json pcf_file.pcf
 	$(EDALIZE_LAUNCHER) nextpnr-ice40 -l next.log --pcf pcf_file.pcf --json design.json --asc design.asc --gui
 
 design.bin: design.asc

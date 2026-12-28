@@ -2,8 +2,8 @@
 
 all: design.asc
 
-design.asc: 
+design.asc:  pcf_file.pcf
 	$(EDALIZE_LAUNCHER) nextpnr-ice40 -l next.log --pcf pcf_file.pcf --json  --asc design.asc
 
-build-gui: 
+build-gui:  pcf_file.pcf
 	$(EDALIZE_LAUNCHER) nextpnr-ice40 -l next.log --pcf pcf_file.pcf --json  --asc design.asc --gui

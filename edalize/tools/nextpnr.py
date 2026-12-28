@@ -104,7 +104,6 @@ class Nextpnr(Edatool):
 
         # Specific commands for nextpnr-xilinx
         if arch == "xilinx":
-            depends = netlist
             if not chipdb_file:
                 raise RuntimeError("Missing required chipdb (bba/bin) file")
             if not placement_constraints:
@@ -115,17 +114,19 @@ class Nextpnr(Edatool):
             for x in placement_constraints:
                 xdcs += ["--xdc", x]
             command += xdcs
-            command += ["--json", depends]
+            command += ["--json", netlist]
             command += ["--write", self.name + ".routed.json"]
             command += ["--fasm", targets]
             command += ["--log", "nextpnr.log"]
             command += self.tool_options.get("nextpnr_options", [])
-            commands.add(command, [targets], [depends])
+            depends = [netlist, chipdb_file] + placement_constraints
+            commands.add(command, [targets], depends)
         else:
             nextpnr_postfix = arch
             if arch == "ecp5":
                 targets = self.name + ".config"
                 constraints = ["--lpf", lpf_file] if lpf_file else []
+                constraint_files = [lpf_file] if lpf_file else []
                 output = ["--textcfg", targets]
                 output_files += [{"name": targets, "file_type": "nextpnrTrellisConfig"}]
             elif arch == "gowin":
@@ -142,6 +143,7 @@ class Nextpnr(Edatool):
                 targets = self.name + ".routed.json"
                 constraints = [f"--sdc={sdc_file}"] if sdc_file else []
                 constraints += ["--vopt", f"cst={cst_file}"] if cst_file else []
+                constraint_files = [f for f in (sdc_file, cst_file) if f]
                 output = ["--write", targets]
                 output_files += [
                     {"name": targets, "file_type": "nextpnrRoutedJson"},
@@ -150,21 +152,22 @@ class Nextpnr(Edatool):
             else:
                 targets = self.name + ".asc"
                 constraints = ["--pcf", pcf_file] if pcf_file else []
+                constraint_files = [pcf_file] if pcf_file else []
                 output = ["--asc", targets]
                 output_files += [
                     {"name": targets, "file_type": "iceboxAscii"},
                 ]
 
-            depends = netlist
+            depends = [netlist] + constraint_files
             command = ["nextpnr-" + nextpnr_postfix, "-l", "next.log"]
             command += arch_options + self.tool_options.get("nextpnr_options", [])
-            command += constraints + ["--json", depends] + output
+            command += constraints + ["--json", netlist] + output
 
             # CLI target
-            commands.add(command, [targets], [depends])
+            commands.add(command, [targets], depends)
 
             # GUI target
-            commands.add(command + ["--gui"], ["build-gui"], [depends])
+            commands.add(command + ["--gui"], ["build-gui"], depends)
 
         self.edam["files"] += output_files
         commands.set_default_target(targets)

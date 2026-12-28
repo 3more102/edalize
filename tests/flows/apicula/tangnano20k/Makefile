@@ -7,10 +7,10 @@ pre_build:
 design.json: edalize_yosys_template.tcl sv_file.sv tcl_file.tcl vlog_file.v vlog_with_define.v vlog05_file.v vlog_incfile another_sv_file.sv | pre_build
 	$(EDALIZE_LAUNCHER) yosys -l yosys.log -p 'tcl edalize_yosys_template.tcl'
 
-design.routed.json: design.json
+design.routed.json: design.json sdc_file
 	$(EDALIZE_LAUNCHER) nextpnr-himbaechel -l next.log --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --sdc=sdc_file --json design.json --write design.routed.json
 
-build-gui: design.json
+build-gui: design.json sdc_file
 	$(EDALIZE_LAUNCHER) nextpnr-himbaechel -l next.log --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --sdc=sdc_file --json design.json --write design.routed.json --gui
 
 design.fs: design.routed.json
