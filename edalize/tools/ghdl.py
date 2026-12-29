@@ -32,7 +32,7 @@ class Ghdl(Edatool):
 
     def setup(self, edam):
         super().setup(edam)
-        analyze_options = self.tool_options.get("analyze_options", [])
+        analyze_options = list(self.tool_options.get("analyze_options", []))
         run_options = self.tool_options.get("run_options", [])
         sim_options = self.tool_options.get("sim_options", [])
 
