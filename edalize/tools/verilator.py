@@ -66,7 +66,8 @@ class Verilator(Edatool):
         if mode not in EdalizeVerilator.modes:
             _s = "Illegal verilator mode {}. Allowed values are {}"
             raise RuntimeError(_s.format(mode, ", ".join(EdalizeVerilator.modes)))
-        vc.append("--" + mode)
+        if mode != "none":
+            vc.append("--" + mode)
 
         vc += list(map(str, self.tool_options.get("verilator_options", [])))
 
@@ -134,6 +135,13 @@ class Verilator(Edatool):
         mk_file = f"V{self.toplevel}.mk"
         exe_file = f"V{self.toplevel}"
         commands = EdaCommands()
+        if mode == "none":
+            # Like the legacy backend, reuse an existing executable without
+            # invoking Verilator or the generated compilation makefile.
+            commands.add([], [exe_file], [])
+            commands.set_default_target(exe_file)
+            self.commands = commands
+            return
         commands.add(
             ["verilator", "-f", verilator_file],
             [mk_file],
