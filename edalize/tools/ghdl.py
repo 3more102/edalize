@@ -44,14 +44,14 @@ class Ghdl(Edatool):
         for o in analyze_options:
             m = rx.match(o)
             if m:
-                stdarg = [m.group()]
+                stdarg = [o]
                 analyze_options.remove(o)
                 break
 
         if m:
             logger.warning(
                 "Analyze option "
-                + m.group()
+                + o
                 + " given, will override any vhdlSource-xxxx specification\n"
             )
             standard = m.group(1)
