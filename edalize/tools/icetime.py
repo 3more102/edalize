@@ -44,6 +44,7 @@ class Icetime(Edatool):
             raise RuntimeError("No input file specified for icetime")
 
         tim_file = os.path.splitext(asc_file)[0] + ".tim"
+        self.edam = edam.copy()
         self.edam["files"] = unused_files
         self.edam["files"].append({"name": tim_file, "file_type": "report"})
 

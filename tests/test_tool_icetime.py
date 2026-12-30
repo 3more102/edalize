@@ -34,3 +34,35 @@ def test_tool_icetime_multiple_inputs(tool_fixture):
         "Icetime only supports one input file. Found asc_file.asc and another_asc_file.asc"
         in str(e.value)
     )
+
+
+def test_tool_icetime_preserves_input_edam(tmp_path):
+    from copy import deepcopy
+
+    from edalize.tools.icepack import Icepack
+    from edalize.tools.icetime import Icetime
+
+    from .edalize_tool_common import get_edam
+
+    asc = {"name": "routed.asc", "file_type": "iceboxAscii"}
+    other = {"name": "constraints.pcf", "file_type": "PCF"}
+    edam = get_edam("icetime", files=[asc, other])
+    original = deepcopy(edam)
+    for _ in range(2):
+        timing = Icetime()
+        timing.work_root = tmp_path
+        timing.setup(edam)
+        assert timing.edam["files"] == [
+            other,
+            {"name": "routed.tim", "file_type": "report"},
+        ]
+        assert edam == original
+
+    packer = Icepack()
+    packer.work_root = tmp_path
+    packer.setup(edam)
+    assert packer.edam["files"] == [
+        other,
+        {"name": "routed.bin", "file_type": "binary"},
+    ]
+    assert edam == original
