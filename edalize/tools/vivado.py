@@ -109,6 +109,7 @@ class Vivado(Edatool):
 
         dep_files = []
         for f in self.files:
+            f = f.copy()
             f["name"] = Path(f["name"]).as_posix()
             file_type = f.get("file_type", "")
             cmd = ""
